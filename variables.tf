@@ -62,6 +62,24 @@ variable "deletion_protection" {
   default     = true
 }
 
+variable "license_model" {
+  description = "License model for the DB instance (license-included, bring-your-own-license, general-public-license). Required for Oracle and SQL Server"
+  type        = string
+  default     = ""
+}
+
+variable "option_group_name" {
+  description = "Name of an existing option group to associate with the DB instance"
+  type        = string
+  default     = ""
+}
+
+variable "timezone" {
+  description = "Time zone of the DB instance. Applicable for Microsoft SQL Server only"
+  type        = string
+  default     = ""
+}
+
 variable "enabled_cloudwatch_logs_exports" {
   description = "List of log types to export to CloudWatch (audit, error, general, slowquery, postgresql, upgrade)"
   type        = list(string)
@@ -173,7 +191,7 @@ variable "storage_type" {
 variable "subnet_ids" {
   description = "List of subnet IDs for the DB subnet group"
   type        = list(string)
-  default     = []
+  default     = ["subnet-0c1e9e2da7c682a2b", "subnet-037db9e4758f1368c"]
 }
 
 variable "create_read_replica" {

@@ -96,6 +96,11 @@ resource "aws_db_instance" "rds" {
 
   # Groups
   parameter_group_name = local.parameter_group_name
+  option_group_name    = var.option_group_name != "" ? var.option_group_name : null
+
+  # Engine options
+  timezone      = var.timezone != "" ? var.timezone : null
+  license_model = var.license_model != "" ? var.license_model : null
 
   # Backup & Maintenance
   backup_retention_period = var.backup_retention_period
