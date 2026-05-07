@@ -176,6 +176,12 @@ variable "skip_final_snapshot" {
   default     = false
 }
 
+variable "final_snapshot_identifier" {
+  description = "Name of the final snapshot when skip_final_snapshot is false"
+  type        = string
+  default     = null
+}
+
 variable "storage_encrypted" {
   description = "Enable storage encryption"
   type        = bool

@@ -103,13 +103,14 @@ resource "aws_db_instance" "rds" {
   license_model = var.license_model
 
   # Backup & Maintenance
-  backup_retention_period = var.backup_retention_period
-  backup_window           = var.backup_window
-  maintenance_window      = var.maintenance_window
-  copy_tags_to_snapshot   = true
-  skip_final_snapshot     = var.skip_final_snapshot
-  deletion_protection     = var.deletion_protection
-  apply_immediately       = var.apply_immediately
+  backup_retention_period   = var.backup_retention_period
+  backup_window             = var.backup_window
+  maintenance_window        = var.maintenance_window
+  copy_tags_to_snapshot     = true
+  skip_final_snapshot       = var.skip_final_snapshot
+  final_snapshot_identifier = var.skip_final_snapshot ? null : var.final_snapshot_identifier
+  deletion_protection       = var.deletion_protection
+  apply_immediately         = var.apply_immediately
 
   # Monitoring
   monitoring_interval = var.monitoring_interval                                                 # In how many seconds RDS should push enhanced monitoring metrics to CloudWatch Logs (0 to disable)
