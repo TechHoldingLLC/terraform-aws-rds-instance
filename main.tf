@@ -3,8 +3,9 @@
 ###########
 
 locals {
-  db_subnet_group_name = var.db_subnet_group_name != null ? var.db_subnet_group_name : aws_db_subnet_group.rds[0].name
-  parameter_group_name = length(var.parameters) > 0 ? aws_db_parameter_group.rds[0].name : null
+  db_subnet_group_name       = var.db_subnet_group_name != null ? var.db_subnet_group_name : aws_db_subnet_group.rds[0].name
+  parameter_group_name       = var.parameter_group_name != null ? var.parameter_group_name : aws_db_parameter_group.rds[0].name
+  parameter_group_identifier = startswith(coalesce(var.parameter_group_family, ""), "mysql") ? "${var.identifier}-${replace(var.engine_version, ".", "-")}" : "${var.identifier}-${var.engine_version}"
 }
 
 ##################
@@ -35,14 +36,14 @@ resource "aws_db_subnet_group" "rds" {
 ####################
 
 resource "aws_db_parameter_group" "rds" {
-  count = length(var.parameters) > 0 ? 1 : 0
+  count = var.parameter_group_name == null ? 1 : 0
 
-  name        = var.identifier
+  name        = local.parameter_group_identifier
   family      = var.parameter_group_family
   description = "Parameter group for RDS instance"
 
   tags = {
-    Name = var.identifier
+    Name = local.parameter_group_identifier
   }
 
   dynamic "parameter" {
@@ -56,6 +57,10 @@ resource "aws_db_parameter_group" "rds" {
 
   lifecycle {
     create_before_destroy = true
+    precondition {
+      condition     = var.parameter_group_family != null
+      error_message = "parameter_group_family must be set when parameter_group_name is not provided."
+    }
   }
 }
 

@@ -137,9 +137,16 @@ variable "multi_az" {
   default     = false
 }
 
-variable "parameter_group_family" {
-  description = "DB parameter group family (e.g. mysql8.0, postgres15). Required when parameters are set"
+variable "parameter_group_name" {
+  description = "Name of an existing parameter group to use. If set, no parameter group will be created and parameter_group_family/parameters are ignored"
   type        = string
+  default     = null
+}
+
+variable "parameter_group_family" {
+  description = "DB parameter group family (e.g. mysql8.0, postgres15). Required when parameter_group_name is not set"
+  type        = string
+  default     = null
 }
 
 variable "parameters" {
