@@ -53,7 +53,7 @@ variable "db_name" {
 variable "db_subnet_group_name" {
   description = "Name of an existing DB subnet group (leave empty to create one)"
   type        = string
-  default     = ""
+  default     = null
 }
 
 variable "deletion_protection" {
@@ -65,19 +65,19 @@ variable "deletion_protection" {
 variable "license_model" {
   description = "License model for the DB instance (license-included, bring-your-own-license, general-public-license). Required for Oracle and SQL Server"
   type        = string
-  default     = ""
+  default     = null
 }
 
 variable "option_group_name" {
   description = "Name of an existing option group to associate with the DB instance"
   type        = string
-  default     = ""
+  default     = null
 }
 
 variable "timezone" {
   description = "Time zone of the DB instance. Applicable for Microsoft SQL Server only"
   type        = string
-  default     = ""
+  default     = null
 }
 
 variable "enabled_cloudwatch_logs_exports" {
@@ -191,7 +191,7 @@ variable "storage_type" {
 variable "subnet_ids" {
   description = "List of subnet IDs for the DB subnet group"
   type        = list(string)
-  default     = ["subnet-0c1e9e2da7c682a2b", "subnet-037db9e4758f1368c"]
+  default     = []
 }
 
 variable "create_read_replica" {
@@ -203,13 +203,13 @@ variable "create_read_replica" {
 variable "read_replica_identifier" {
   description = "Identifier for the read replica instance"
   type        = string
-  default     = ""
+  default     = null
 }
 
 variable "read_replica_instance_class" {
   description = "Instance class for the read replica. Defaults to the primary instance class"
   type        = string
-  default     = ""
+  default     = null
 }
 
 variable "read_replica_availability_zone" {

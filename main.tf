@@ -3,7 +3,7 @@
 ###########
 
 locals {
-  db_subnet_group_name = var.db_subnet_group_name != "" ? var.db_subnet_group_name : aws_db_subnet_group.rds[0].name
+  db_subnet_group_name = var.db_subnet_group_name != null ? var.db_subnet_group_name : aws_db_subnet_group.rds[0].name
   parameter_group_name = length(var.parameters) > 0 ? aws_db_parameter_group.rds[0].name : null
 }
 
@@ -12,7 +12,7 @@ locals {
 ##################
 
 resource "aws_db_subnet_group" "rds" {
-  count = var.db_subnet_group_name == "" ? 1 : 0
+  count = var.db_subnet_group_name == null ? 1 : 0
 
   name        = var.identifier
   description = "Subnet group for RDS instance ${var.identifier}"
@@ -96,11 +96,11 @@ resource "aws_db_instance" "rds" {
 
   # Groups
   parameter_group_name = local.parameter_group_name
-  option_group_name    = var.option_group_name != "" ? var.option_group_name : null
+  option_group_name    = var.option_group_name
 
   # Engine options
-  timezone      = var.timezone != "" ? var.timezone : null
-  license_model = var.license_model != "" ? var.license_model : null
+  timezone      = var.timezone
+  license_model = var.license_model
 
   # Backup & Maintenance
   backup_retention_period = var.backup_retention_period
@@ -132,8 +132,8 @@ resource "aws_db_instance" "rds" {
 resource "aws_db_instance" "replica" {
   count = var.create_read_replica ? 1 : 0
 
-  identifier          = var.read_replica_identifier != "" ? var.read_replica_identifier : "${var.identifier}-replica"
-  instance_class      = var.read_replica_instance_class != "" ? var.read_replica_instance_class : var.instance_class
+  identifier          = var.read_replica_identifier != null ? var.read_replica_identifier : "${var.identifier}-replica"
+  instance_class      = var.read_replica_instance_class != null ? var.read_replica_instance_class : var.instance_class
   replicate_source_db = aws_db_instance.rds.identifier
 
   availability_zone      = var.read_replica_availability_zone
